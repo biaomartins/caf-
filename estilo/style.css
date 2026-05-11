@@ -1,0 +1,85 @@
+@charset "UTF-8";
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+@font-face {
+    font-family: 'Poppins';
+    src: url ('../fontes/Bebas_Neue,Playfair_Display, Poppins') format('woff2');
+}
+
+
+:root {
+--marrom-escuro: #3E2723;
+--marrom: #6F4E37;
+--bege: #D7CCC8;
+--creme: #EFEBE9;
+--branco: #FFFFFF;
+
+--fonte-padrao: 'Poppins', Arial, Verdana, Helvetica, sans-serif;
+--fonte-titulo: 'Playfair Display', cursive;
+
+
+}
+
+* {
+    margin: 0px;
+    padding: 0px;
+}
+
+body {
+    background-color: var(--branco);
+    font-family: var(--fonte-padrao);
+}
+
+header {
+    background-color: var(--marrom-escuro);
+    color: var(--bege);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px;
+}
+
+header > nav a{
+    color: var(--bege);
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 18px;
+    font-family: var(--fonte-titulo);
+    font-weight: 500px;
+}
+
+h1 {
+    font-family: var(--fonte-titulo);
+    font-size: 35px;
+    margin: 0px;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+nav a {
+    color: var(--creme);
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 18px;
+    font-family: var(--fonte-padrao);
+    font-weight: 500px; 
+}
+
+main {
+    padding: 30px;
+}
+
+main > article .hero {
+    background-color: var(--marrom-escuro);
+    height: 100px;
+    padding: 20px;
+    color: var(--bege);
+    border-radius: 10px;
+    
+}
+
+
