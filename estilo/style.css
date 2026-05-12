@@ -24,72 +24,386 @@
 * {
     margin: 0px;
     padding: 0px;
+    box-sizing: border-box
 }
 
 body {
+    font-family: var(--fonte-padrao), sans-serif;
     background-color: var(--branco);
-    font-family: var(--fonte-padrao);
 }
 
 header {
-    background-color: var(--marrom-escuro);
-    color: var(--bege);
+    /*espaçamento interno: 
+    20px em cima/baixo
+    80px esquerda/direita
+    */
+    padding: 20px 80px;
+    /*Faz o header ficar sobre a imagem da hero*/
+    position: absolute;
+    /*Faz ocupar toda a largura*/
+    width: 100%;
+}
+
+/* NAV organiza: logo | menu | botão*/
+
+nav {
+    /*Coloca os elementos lado a lado*/
     display: flex;
-    justify-content: space-between;
+
+    /*Alinha verticalmente*/
     align-items: center;
-    padding: 30px;
+
+    /*Cria espaços eentre os itens */
+    justify-content: space-between
 }
 
-header > nav a{
-    color: var(--bege);
-    text-decoration: none;
-    margin-left: 20px;
-    font-size: 18px;
+/* Estilizar o titulo/logo*/
+nav h1 {
+    /*cor branca, porque o fundo é escuro*/
+    color: var(--branco);
+
+    /*fonte*/
     font-family: var(--fonte-titulo);
-    font-weight: 500px;
+
+    /*tamanho do texto*/
+    font-size: 28px;
+
 }
 
-h1 {
-    font-family: var(--fonte-titulo);
-    font-size: 35px;
-    margin: 0px;
+/*MENU remover as bolinhas da lista*/
+
+nav ul {
+    list-style: none;
+
+    /*colocar os links lado a lado*/
+    display: flex;
+
+    /*Espaço entre os links*/
+    gap: 30px;
+
 }
 
-p {
-    font-size: 18px;
-    line-height: 1.5;
-}
-
+/*Links estilizar links do menu*/
 nav a {
-    color: var(--creme);
+    /*Remove o sublinhado*/
     text-decoration: none;
-    margin-left: 20px;
-    font-size: 18px;
-    font-family: var(--fonte-padrao);
-    font-weight: 500px; 
+
+    /*cor branca*/
+    color: var(--branco);
+    font-size: 15px;
+
+    /*Peso da fonte*/
+    font-weight: 600;
 }
 
-main {
-    padding: 30px;
+/*Botão, estilizar o botão*/
+
+nav button {
+    /*cor de fundo*/
+    background-color: var(--bege);
+
+    /*remove a borda padrão*/
+    border: none;
+    
+    /*espaçamento interno do botão*/
+    padding: 12px 24px; 
+
+    /*arredonda as bordas*/
+    border-radius: 20px;
+
+    /*Muda o cursor*/
+    cursor: pointer;
+
+    /*peso do texto*/
+    font-weight: 600;
 }
+
+/*HERO SECTION primeira area grande do site*/
 
 .hero {
-    height: 100px;
-    padding: 20px;
+    /* Faz a section ocupar a tela inteira */
+    height: 100vh;
+
+    /* Imagem de fundo */
+    background-image: url(../imagem/bannercafe.jpg);
+
+    /* Faz a imagem cobrir toda a área */
+    background-size: cover;
+
+    /* Centraliza a imagem */
+    background-position: center;
+
+    /* Organiza o conteúdo interno */
+    display: flex;
+
+    /* Alinha verticalmente */
+    align-items: center;
+
+    /* Espaço lateral */
+    padding: 0px 80px;
+}
+
+/* Conteúdo da seção hero, onde ficam o titulo, texto e botão */
+
+.hero-content {
+    /* Limita a largura do texto */
+    max-width: 600px;
+}
+
+/* Titulo Hero */
+
+.hero-content h2 {
+    color: var(--branco);
+    font-family: var(--fonte-titulo);
+    font-size: 72px;
+    line-height: 1.1;
+    /* Espaço abaixo */
+    margin-bottom: 20px;
+}
+
+/* Texto Hero */
+.hero-content p  {
+    color: var(--branco);
+    font-size: 20px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* Botão Hero */
+.hero-content button {
+    background-color: var(--bege);
+    border: none;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+
+}
+
+/* Sessão Origem Texto | Imagem */
+.origem {
+    /* Coloca os elementos lado a lado */
+    display: flex;
+
+    /* Centraliza verticalmente */
+    align-items: center; 
+
+    /* Espaço entre texto e imagem */
+    gap: 60px;
+
+    /* Espaçamento das section */
+    padding: 100px 80px;
+    background-color: var(--creme);
+}
+
+/* Texto origem */
+.origem-texto {
+    /* Faz ocupar metade do espaço */
+    flex: 1;
+}
+
+
+/* Titulo */
+.origem-texto h2 {
+    font-size: 45px;
+    font-family: var(--fonte-titulo);
     color: var(--marrom-escuro);
+    margin-bottom: 25px;
+}
+
+/* Paragrafos */
+.origem-texto p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--marrom);
+    margin-bottom: 20px;
+
+}
+
+/* Links */
+.origem-texto a {
+    color: var(--marrom);
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+
+}
+
+/* Botão */
+.origem-texto button {
+    background-color: var(--marrom);
+    color: var(--branco);
+    border: none;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+
+}
+
+/* Imagem ocupando metade do espaço */
+.origem-imagem {
+    flex: 1;
+}
+
+.origem-imagem img {
+    /* Faz a imagem ocupar toda a div */
+    width: 100%;
+    
+    /* Arredonda as bordas da imagem */
     border-radius: 10px;
+
+}
+
+/* Linha do tempo */
+.linha-do-tempo {
+    padding: 100px 80px;
+    background-color: var(--creme);
+    text-align: center;
+}
+
+.linha-do-tempo h2 {
+    font-size: 40px;
+    margin-bottom: 60px;
+    font-family: var(--fonte-titulo);
+    color: var(--marrom-escuro);
+}
+
+.timeline {
+    /* Coloca os elementos lado a lado */
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 30px;
+}
+
+/* Eventos da linha de tempo */
+.evento {
+    background-color: var(--branco);
+    padding: 20px;
+    border-radius: 10px;
+    flex: 1;
+}
+
+/* Titulo dos eventos */
+.evento h3 {
+    margin-bottom: 15px;
+    color: var(--marrom-escuro);
+}
+
+.evento p {
+    /* Espaçamento entre cada linha */
+    line-height: 1.6;
+    color: var(--marrom);
+}
+
+/* Tipos de cafes */
+
+.tipo-de-cafes {
+    padding: 100px 80px;
+    background-color: var(--creme);
+    text-align: center;
+}
+
+.tipo-de-cafes h2 {
+    font-size: 40px;
+    margin-bottom: 60px;
+    font-family: var(--fonte-titulo);
+    color: var(--marrom-escuro);
+}
+
+.tipos {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.cafe {
+    background-color: var(--branco);
+    padding: 35px;
+    border-radius: 20px;
+    flex: 1;
+}
+
+.cafe h3 {
+    margin-bottom: 15px;
+    color: var(--marrom-escuro);
+    font-weight: 600;
+}
+
+.cafe p {
+    line-height: 1.5;
+    color: var(--marrom);
+}
+
+/* Curiosidades */
+
+.curiosidades {
+    padding: 100px 80px;
+    background-color: var(--creme);
+    text-align: center;
+}
+
+.curiosidades h2 {
+    font-size: 40px;
+    margin-bottom: 50px;
+    font-family: var(--fonte-titulo);
+    color: var(--marrom-escuro);
+}
+
+.curioso {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.curiosa {
+    background-color: var(--branco);
+    padding: 25px;
+    border-radius: 20px;
+    flex: 1; 
+}
+
+.curiosa p {
+    line-height: 1.5;
+    color: var(--marrom-escuro);
+    font-family: var(--fonte-padrao);
+    font-weight: 500;
+    flex: 1;
+}
+
+footer {
+    background-color: var(--marrom-escuro);
+    color: var(--branco);
+    text-align: center;
+    padding: 40px;
+}
+
+footer p {
+    padding: 0px 0px;
+    font-size: 14px;
+}
+
+.final {
+    display: flex;
+}
+
+.historia {
+    word-break: break-word;
+    padding: 0px;
+}
+
+.historia h1 {
+    text-align: left;
+    font-size: 20px;
+    font-family: var(--fonte-titulo);
+}
+
+.historia p {
+    text-align: left;
+}
+
+.navegação {
     
 }
-
-.botao {
-    background-color: var(--marrom);
-    color: var(--bege);
-    padding: 10px 15px;
-    border: none;
-    border-radius: 5px;
-    font-size: 18px;
-    cursor: pointer;
-    text-decoration: none;
-    transition-duration: 0.5s;
-}
-
